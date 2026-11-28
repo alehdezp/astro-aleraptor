@@ -2,18 +2,17 @@
 import PresentationItemList from "@components/ui/home/PresentationItemList.astro";
 import { Icon } from "astro-icon/components";
 import { Image } from "astro:assets";
-import logo from "public/logo3.png";
+import logo from "@assets/logo.png";
 import { siteConfig } from "@/config.js";
 
 import BadgePresentation from "@components/ui/home/Badge-Presentation.astro";
 const { class: className = "" } = Astro.props;
 ---
 
-<!-- <div --><!--   class="grid 2xl:col-span-1 lg:col-span-2 col-span-4 place-items-center gap-5 card-basic h-fit md:w-105 w-auto mx-auto glass" --><!-- > -->
 <div class={className}>
   <Image
     src={logo}
-    alt="Astro Logo"
+    alt="DinoSpaceDive Logo"
     width={500}
     height={500}
     quality={80}
@@ -22,15 +21,15 @@ const { class: className = "" } = Astro.props;
     loading="eager"
     fetchpriority="high"
   />
-  <h1 class="text-center text-3xl font-bold text-gray-50">Alejandro Hernández Padron</h1>
+  <h1 class="text-center text-3xl font-bold text-gray-50">Alejandro Hernández Padrón</h1>
 
   <div
     class="flex flex-wrap justify-center space-y-2 space-x-2 *:items-center *:text-center *:shadow-current/20 *:shadow-xs"
   >
-    <BadgePresentation class="badge-primary" name="AppSec" />
-    <BadgePresentation class="badge-secondary" name="Ethical Hacker" />
-    <BadgePresentation class="badge-info" name="Triager" />
-    <BadgePresentation class="badge-success" name="Secure Code Reviewer" />
+    <BadgePresentation class="badge-primary" name="AI Engineer" />
+    <BadgePresentation class="badge-secondary" name="Agent Harnesses" />
+    <BadgePresentation class="badge-info" name="AI & App Security" />
+    <BadgePresentation class="badge-success" name="OSCP" />
   </div>
   <ul
     class="flex space-x-3 *:w-11 *:rounded-xl *:p-2 text-gray-50! bg-base-100/80 rounded-xl py-1 px-2"
@@ -67,15 +66,15 @@ const { class: className = "" } = Astro.props;
     />
     <PresentationItemList
       field_name="Location"
-      value="Santa Cruz de Tenerife, Canary Islands, Spain"
+      value="Canary Islands, Spain"
       icon="mdi:map-marker"
       divider="true"
     />
-    <PresentationItemList field_name="Birthday" value="05/03/1996" icon="mdi:calendar" />
+    <PresentationItemList field_name="Focus" value="AI Agents · Harnesses · Security" icon="mdi:rocket-launch" />
   </ul>
-  <a href="/curriculum/Alejandro_Hernandez_Padron_CV1.pdf" download>
+  <a href="/curriculum/Alejandro_Hernandez_Padron_CV1.pdf" download="Alejandro_Hernandez_Padron_CV.pdf">
     <button class="btn text-xl transition-all btn-soft btn-info hover:scale-105">
-      Download Curriculum
+      Download CV (PDF)
     </button>
   </a>
 </div>

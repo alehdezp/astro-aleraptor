@@ -10,30 +10,26 @@ import { getCollection } from "astro:content";
 import { filterPublishedPosts, sortPostsByDate } from "@utils/posts";
 
 const skills = [
-  { name: "ethical-hacking", icon: "mdi:shield-check" },
-  { name: "triage", icon: "mdi:bug" },
-  { name: "web-security", icon: "mdi:web" },
-  { name: "automation", icon: "mdi:robot" },
-  { name: "secure-code-review", icon: "mdi:code-braces" },
-  { name: "hackerone", icon: "simple-icons:hackerone" },
-  // { name: "dev-sec-ops", icon: "mdi:shield-check" },
-  { name: "burp-suite", icon: "simple-icons:burpsuite" },
-  { name: "active-directory", icon: "mdi:microsoft-windows" },
+  { name: "ai-agents", icon: "mdi:robot" },
+  { name: "agent-harnesses", icon: "mdi:cog-outline" },
+  { name: "llm-security", icon: "mdi:shield-check" },
+  { name: "mcp", icon: "mdi:connection" },
+  { name: "evals", icon: "mdi:check-decagram" },
   { name: "python", icon: "simple-icons:python" },
-  { name: "java", icon: "mdi:language-java" },
-  { name: "c++", icon: "simple-icons:cplusplus" },
   { name: "typescript", icon: "simple-icons:typescript" },
-  { name: "algorithms", icon: "mdi:math-integral" },
-  { name: "networking", icon: "mdi:network" },
+  { name: "rust", icon: "mdi:language-rust" },
+  { name: "fastapi", icon: "mdi:api" },
+  { name: "nextjs", icon: "mdi:react" },
+  { name: "appsec", icon: "mdi:bug" },
+  { name: "hackerone", icon: "simple-icons:hackerone" },
+  { name: "burp-suite", icon: "simple-icons:burpsuite" },
+  { name: "semgrep", icon: "mdi:code-braces" },
+  { name: "docker", icon: "mdi:docker" },
   { name: "sql", icon: "mdi:database" },
   { name: "bash", icon: "mdi:terminal" },
-  { name: "pentesting", icon: "mdi:report-donut" },
-  { name: "ffuf", icon: "mdi:list-box-outline" },
-  { name: "gobuster", icon: "mdi:list-status" },
   { name: "astrojs", icon: "simple-icons:astro" },
 ];
 
-// Get all posts and process them
 let page: {
   data: any[];
   start: number;
@@ -53,37 +49,18 @@ let page: {
 };
 
 try {
-  // Get the current page from the URL or default to 1
   const currentPage = Astro.params.page ? parseInt(Astro.params.page) : 1;
   const pageSize = 10;
-
-  // Get all blog posts
   const allPosts = await getCollection("blog");
   const publishedPosts = filterPublishedPosts(allPosts);
   const sortedPosts = sortPostsByDate(publishedPosts);
-
-  // Calculate pagination values
   const totalPosts = sortedPosts.length;
   const lastPage = Math.max(1, Math.ceil(totalPosts / pageSize));
   const currentPageAdjusted = Math.min(currentPage, lastPage);
-
-  // Calculate start and end indices
   const start = (currentPageAdjusted - 1) * pageSize;
   const end = Math.min(start + pageSize, totalPosts);
-
-  // Get posts for current page
   const pagePosts = sortedPosts.slice(start, end);
-
-  // Create the page object that matches Astro's pagination format
-  page = {
-    data: pagePosts,
-    start,
-    end,
-    total: totalPosts,
-    currentPage: currentPageAdjusted,
-    size: pageSize,
-    lastPage,
-  };
+  page = { data: pagePosts, start, end, total: totalPosts, currentPage: currentPageAdjusted, size: pageSize, lastPage };
 } catch (error) {
   console.error("Error loading blog posts for pagination:", error);
 }
@@ -102,9 +79,6 @@ try {
       <Presentation
         class="card-basic col-span-7 mx-auto mb-8 grid h-fit min-w-85 place-items-center gap-5 lg:hidden drop-shadow-md drop-shadow-primary/40"
       />
-      <!-- <div -->
-      <!--   class="3xl:col-span-5 col-span-7 mx-auto space-y-12 xl:col-span-4 xl:max-w-320 xl:p-0 xl:px-10" -->
-      <!-- > -->
       <div class="col-span-7 mx-auto space-y-6 lg:mt-4 text-base-content">
         <h1
           class="mb-8 text-center text-2xl font-black lg:mt-5 lg:text-3xl text-gray-50"
@@ -117,32 +91,26 @@ try {
         </h1>
 
         <p class="text-justify text-[16px] text-pretty lg:px-4 px-2">
-          It's great to meet you! My name is Alejandro and I am the owner and
-          host of this amazing space-bar, a bar for Space-Dinos! You're invited
-          to come along and relax, enjoy our amazing extinction juice and have a
-          great time getting to know me better.
+          It's great to meet you! My name is Alejandro and I am the host of this
+          space-bar for Space-Dinos—grab a glass of extinction juice and look around.
           <br />
           <br />
-          <span class="text-secondary">About me:</span> I'm a Cyber Security Analyst,
-          Ethical Hacker and I'm currently training to be an <span
-            class="text-primary font-semibold">Appsec Engineer</span
-          >! This is my personal website where you'll find all the latest posts
-          from my blog, projects and contact information.
-          <br />
-          <br />
-          <span class="font-semibold text-primary text-center">
-            I hope you enjoy your stay here!
-          </span>
+          <span class="text-secondary">What I build:</span> I'm an{" "}
+          <span class="text-primary font-semibold">AI &amp; Application Security Engineer</span>
+          {" "}building production LLM agents, open-source coding-agent harnesses
+          (<strong>jeito</strong>), and fail-closed AI security pipelines. I co-founded{" "}
+          <a href="https://bytefo.com/" target="_blank" class="link link-primary">Bytefo</a>
+          {" "}to ship{" "}
+          <a href="https://travelruter.com/" target="_blank" class="link link-primary">TravelRuter</a>,
+          {" "}backed by 5 years reproducing 1,400+ vulnerabilities and building security automation for Salesforce, plus leading on-site AI triage at H1-3120 Amsterdam (OSCP).
         </p>
 
-        <h2 class="text-2xl font-bold text-center mt-8">About my career</h2>
-        <TimeLine>
-          <!-- <TimeLine2 /> -->
-        </TimeLine>
+        <h2 class="text-2xl font-bold text-center mt-8">Experience</h2>
+        <TimeLine />
         <div
           class="col-span-7 mx-auto mt-4 flex w-full flex-col items-center justify-center gap-6 text-center md:px-10"
         >
-          <h2 class="text-2xl font-bold">Skills</h2>
+          <h2 class="text-2xl font-bold">Core Stack</h2>
           <div
             class="flex max-w-300 flex-wrap justify-center gap-2 rounded-3xl px-2 lg:px-4"
           >
@@ -163,7 +131,7 @@ try {
           <div
             class="mx-auto flex items-center justify-center gap-4 text-center text-3xl font-bold mb-4"
           >
-            Destacable Projects
+            Selected Projects
             <Icon
               name="streamline-emojis:rocket"
               class="max-md:hidden md:h-12 md:w-12"
@@ -173,16 +141,46 @@ try {
             class="grid 2xl:grid-cols-2 *:w-auto! lg:px-6 *:col-span-1 justify-between gap-5"
           >
             <CardProject
-              title="Astro-AleRaptor"
-              summary="A personal website built with Astro."
-              url="https://github.com/alehdezp/astro-aleraptor"
+              title="jeito"
+              summary="Modular coding-agent harness & developer runtime in TypeScript and Rust."
+              url="https://github.com/alehdezp/jeito"
               descriptionList={[
-                "This website is built with Astro and TailwindCSS.",
-                "Usess DaisyUI for the UI components.",
-                "Uses MDX for the blog posts.",
-                "Deployed to Vercel using vercel adapter",
+                "Prompt-cache-safe context and instruction refresh across long coding sessions.",
+                "AST/LSP code intelligence and hash-verified edits (codeweave-pi).",
+                "On-demand lazy MCP tool routing (tooltap) and async sandboxed execution (shell).",
               ]}
-              tags={["astro", "tailwindCSS", "md"]}
+              tags={["typescript", "rust", "ai-agents", "mcp"]}
+            />
+            <CardProject
+              title="TravelRuter @ Bytefo"
+              summary="Live multi-agent AI trip-planning platform across web, MCP apps, and browser extensions."
+              url="https://travelruter.com/"
+              descriptionList={[
+                "Stateful LangChain planning agents operating on a shared live map workspace with reversible diff gates.",
+                "Multimodal media extraction pipelines with geospatial indexing and hybrid vector search.",
+                "OAuth MCP servers, Semgrep rules, and runtime prompt-injection regression gates in CI/CD.",
+              ]}
+              tags={["python", "langchain", "nextjs", "mcp"]}
+            />
+            <CardProject
+              title="alphaswarm.sol"
+              summary="Adversarial multi-agent smart contract security auditor."
+              url="https://github.com/alehdezp/alphaswarm-sol"
+              descriptionList={[
+                "Attacker, Defender, and Verifier agents debating over a shared Slither code-graph memory.",
+                "Persistent hypothesis tracking and automated evaluation harnesses over known vulnerability benchmarks.",
+              ]}
+              tags={["python", "ai-security", "slither", "evals"]}
+            />
+            <CardProject
+              title="mnemosyne"
+              summary="Hybrid-search vulnerability triage and deduplication agent."
+              url="https://github.com/Adrihp06/Mnemosyne"
+              descriptionList={[
+                "Dense semantic embeddings, sparse keyword vectors, and local FlashRank cross-encoder reranking.",
+                "Flags duplicate bug bounty submissions with auditable evidence trails.",
+              ]}
+              tags={["python", "qdrant", "flashrank", "appsec"]}
             />
           </div>
           <div class="divider px-10 md:px-80"></div>

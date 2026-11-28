@@ -1,29 +1,66 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import CardProject from "@components/ui/CardProject.astro";
-
-// Get all posts and process them
 ---
 
-<Layout title="Personal Projects">
+<Layout title="Projects">
   <div class="mx-4 w-auto h-auto sm:mx-auto lg:mt-28 mb-20 md:px-8 px-3">
     <div class="flex justify-between items-center ml-2 mb-16">
       <h1 class="sm:text-4xl text-3xl font-bold text-white">
-        Personal Projects
+        Selected Projects
       </h1>
     </div>
     <div class="grid md:grid-cols-2 2xl:grid-cols-3 gap-5 mx-1">
       <CardProject
-        title="Astro-AleRaptor"
-        summary="A personal website built with Astro."
+        title="jeito"
+        summary="Modular coding-agent harness & developer runtime in TypeScript and Rust."
+        url="https://github.com/alehdezp/jeito"
+        descriptionList={[
+          "Prompt-cache-safe context and instruction refresh across long coding sessions.",
+          "AST/LSP code intelligence and hash-verified edits (codeweave-pi).",
+          "On-demand lazy MCP tool routing (tooltap) and async sandboxed execution (shell).",
+        ]}
+        tags={["typescript", "rust", "ai-agents", "mcp"]}
+      />
+      <CardProject
+        title="TravelRuter @ Bytefo"
+        summary="Live multi-agent AI trip-planning platform across web, MCP apps, and browser extensions."
+        url="https://travelruter.com/"
+        descriptionList={[
+          "Stateful LangChain planning agents on a shared live map workspace with reversible diff approval gates.",
+          "Multimodal ingestion with geospatial indexing and hybrid vector search.",
+          "OAuth MCP servers, custom Semgrep rules, and runtime prompt-injection CI gates.",
+        ]}
+        tags={["python", "langchain", "nextjs", "mcp"]}
+      />
+      <CardProject
+        title="alphaswarm.sol"
+        summary="Adversarial multi-agent smart contract security auditor."
+        url="https://github.com/alehdezp/alphaswarm-sol"
+        descriptionList={[
+          "Attacker, Defender, and Verifier agents over a shared Slither code-graph memory.",
+          "Automated evaluation harness scoring reasoning transcripts against known benchmarks.",
+        ]}
+        tags={["python", "ai-security", "slither", "evals"]}
+      />
+      <CardProject
+        title="mnemosyne"
+        summary="Hybrid-search vulnerability triage agent."
+        url="https://github.com/Adrihp06/Mnemosyne"
+        descriptionList={[
+          "Dense + sparse Qdrant retrieval paired with local FlashRank cross-encoder reranking.",
+          "Classifies duplicate security reports with auditable rationale.",
+        ]}
+        tags={["python", "qdrant", "flashrank", "appsec"]}
+      />
+      <CardProject
+        title="Astro-AleRaptor (DinoSpaceDive)"
+        summary="Personal space-bar website built with Astro, TailwindCSS, DaisyUI, and MDX."
         url="https://github.com/alehdezp/astro-aleraptor"
         descriptionList={[
-          "This website is built with Astro and TailwindCSS.",
-          "Usess DaisyUI for the UI components.",
-          "Uses MDX for the blog posts.",
-          "Deployed to Vercel using vercel adapter",
+          "Deployed on Vercel with Astro + TailwindCSS + DaisyUI.",
         ]}
-        tags={["astro", "tailwindCSS", "md"]}
+        tags={["astro", "tailwindCSS", "mdx"]}
       />
     </div>
   </div>

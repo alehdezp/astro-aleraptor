@@ -14,103 +14,95 @@ const labelColor = [
 >
   <TimeLineItem
     position="start"
-    time="2021 - Present (4+ years)"
-    title="Salesforce Security Vulnerability Analyst (via Hexod)"
-    summary="Cybersecurity Analyst focusing on vulnerability triage, impact analysis, and remediation coordination within Salesforce, Mulesoft, Slack, Heroku and Tableau enterprise environments."
+    time="Sep 2025 – Present"
+    title="Founding AI Engineer (Co-founder) — Bytefo (TravelRuter)"
+    summary="Co-founded Bytefo to build and operate production multi-agent AI software, led by TravelRuter — a live AI trip-planning platform across web, MCP servers, ChatGPT/Claude apps, and a companion browser extension."
     responsibilities={[
-      "Validate and reproduce incoming bug bounty reports across the entire Salesforce ecosystem (including: MuleSoft, Slack, Heroku, Tableau), classify risk (CVSS and Salesforce standards) and assess business impact before escalating.",
-      "Prioritize and route verified issues to the right teams, track remediation status and confirm fixes have been applied.",
-      "Maintain good relationships with researchers: ask for clarifications, guide reproductions and make sure the feedback loop is closed.",
-      "Communicate technical issues clearly to engineers to ensure accurate understanding and prompt remediation.",
-      "Built Python and Bash scripts to automate the intake of bugs, the reproduction of reports, and the integration with our triage platform.",
-      "Developed Chrome and Burp Suite extensions to automate and accelerate the team's ability to triage and verify vulnerabilities.",
-      "Implemented tooling that integrate with Salesforce vulnerability tracking system to automatically log vulnerability data and trigger alerts for overdue remediations.",
+      "Architected and shipped TravelRuter into production on LangChain, Python/FastAPI, TypeScript/Next.js, and PostgreSQL with stateful planning agents, shared live workspace state, and OpenTelemetry tracing.",
+      "Built asynchronous multimodal ingestion and entity-resolution pipelines combining speech transcription, vision-language models, geospatial indexing, and hybrid vector search.",
+      "Engineered OAuth-secured remote and local MCP servers with fail-closed read vs. write-confirm scopes, reversible diff approval gates, custom Semgrep rules, and runtime prompt-injection regression suites in CI/CD.",
     ]}
     tags={[
-      { label: "bug-bounty", color: labelColor[0] },
-      { label: "owasp-top10", color: labelColor[1] },
-      { label: "vulnerability-management", color: labelColor[2] },
-      { label: "triage", color: labelColor[3] },
-      { label: "automation", color: labelColor[2] },
-      { label: "python3", color: labelColor[1] },
-      { label: "bash", color: labelColor[0] },
+      { label: "ai-agents", color: labelColor[0] },
+      { label: "langchain", color: labelColor[1] },
+      { label: "mcp", color: labelColor[2] },
+      { label: "typescript", color: labelColor[3] },
+      { label: "python", color: labelColor[1] },
+      { label: "semgrep", color: labelColor[0] },
+      { label: "ai-security", color: labelColor[2] },
+    ]}
+    collapsedHeight={125}
+  />
+
+  <TimeLineItem
+    position="middle"
+    time="May 2021 – Feb 2026 (5 years)"
+    title="Application Security & Automation Engineer — Salesforce (via Hexod)"
+    summary="Application security and automation engineering across Salesforce, MuleSoft, Slack, Heroku, and Tableau, plus on-site AI triage lead at H1-3120 Amsterdam (Salesforce × HackerOne's first AI-only live hacking event)."
+    responsibilities={[
+      "Validated, reproduced, and calibrated CVSS severity for 1,400+ web, API, and AI/agent vulnerability reports across Salesforce, MuleSoft, Slack, Heroku, and Tableau.",
+      "Built the triage team's automation suite from scratch in Python (API replication and state-sync pipelines), JavaScript (daily team-wide Chrome extension hooking into DOM/API updates), and Java (custom Burp Suite security extensions).",
+      "Led on-site technical triage at H1-3120 Amsterdam (Nov 2025), validating real-time exploit chains against production AI and agent features.",
+    ]}
+    tags={[
+      { label: "appsec", color: labelColor[0] },
+      { label: "ai-security", color: labelColor[1] },
+      { label: "h1-3120", color: labelColor[2] },
+      { label: "automation", color: labelColor[3] },
+      { label: "python", color: labelColor[1] },
+      { label: "chrome-extension", color: labelColor[2] },
+      { label: "burp-suite", color: labelColor[0] },
     ]}
     collapsedHeight={120}
   />
 
   <TimeLineItem
     position="middle"
-    time="2019–2021"
-    title="Cybersecurity Training & OSCP Certification"
-    summary="During this period, I dedicated two years to learning about ethical hacking, web application security and penetration testing through hands-on labs and multiple online courses."
-    descriptionList={[
-      "Self-paced security training: web app hacking, network exploitation, reverse engineering and social-engineering basics.",
-      "Completed the OSCP certification, demonstrating hands-on skills in penetration testing.",
-      "Practiced real-world exploitation using labs like Hack The Box, TryHackMe, and custom CTF environments.",
-      "Gained familiarity with tools such as Burp Suite, ffuf/gobuster, advanced Nmap, Metasploit and Wireshark.",
-      "Developed custom scripts for vulnerability scanning and exploitation proof-of-concepts (Python, Bash).",
+    time="Oct 2021 – Oct 2024"
+    title="Application Security Analyst — HackerOne (via Hexod, alongside Salesforce)"
+    summary="Coordinated the Hexod analyst team across global enterprise bug bounty programs including Amazon, PayPal, Spotify, TikTok, and Sony."
+    responsibilities={[
+      "Aligned peer analysts on complex web, API, and cloud exploit reproduction, triage queues, and CVSS severity calibration under strict SLAs.",
+      "Resolved contested researcher proofs-of-concept and delivered clear technical remediation briefs to enterprise engineering teams.",
     ]}
     tags={[
-      { label: "OSCP", color: labelColor[0] },
-      { label: "bash-scripting", color: labelColor[1] },
-      { label: "python3", color: labelColor[2] },
-      { label: "penetration-testing", color: labelColor[3] },
-      { label: "privilege-escalation", color: labelColor[2] },
-      { label: "active-directory", color: labelColor[1] },
-      { label: "metasploit", color: labelColor[0] },
-      { label: "burp-suite", color: labelColor[1] },
-      { label: "nmap", color: labelColor[2] },
-      { label: "ffuf", color: labelColor[3] },
-      { label: "gobuster", color: labelColor[2] },
+      { label: "hackerone", color: labelColor[0] },
+      { label: "bug-bounty", color: labelColor[1] },
+      { label: "owasp-top10", color: labelColor[2] },
+      { label: "triage-lead", color: labelColor[3] },
     ]}
-    collapsedHeight={110}
+    collapsedHeight={90}
   />
 
   <TimeLineItem
     position="middle"
-    time="2018 (4 months)"
-    title="Full Stack Developer – Itop Consulting"
-    summary="Worked on short-term client projects to deliver secure, scalable web and mobile applications using modern frameworks."
-    responsibilities={[
-      "Developed full-stack applications with the MEAN stack, focusing on code quality and security.",
-      "Built RESTful APIs and implemented robust authentication with JWT.",
-      "Created mobile apps using Xamarin.Forms and .NET.",
-    ]}
+    time="Mar 2021"
+    title="OSCP — Offensive Security Certified Professional"
+    summary="Hands-on penetration testing and exploit development certification earned through full-scope offensive security labs and a 24-hour practical exam."
     tags={[
-      { label: "MEAN stack", color: labelColor[0] },
-      { label: "agile-development", color: labelColor[1] },
-      { label: "xamarin", color: labelColor[2] },
-      { label: "mobile-app-development", color: labelColor[3] },
+      { label: "OSCP", color: labelColor[0] },
+      { label: "offensive-security", color: labelColor[1] },
+      { label: "pentesting", color: labelColor[2] },
     ]}
-    collapsedHeight={60}
+    collapsedHeight={70}
   />
+
   <TimeLineItem
     position="end"
-    time="2014–2019"
-    title="Bachelor's Degree in Computer Engineering"
-    summary="Comprehensive education in software development, systems engineering, and algorithms fundamentals. Here is a despcription of the most important things I learned during my studies."
+    time="2014 – 2019"
+    title="B.Sc. Computer Science & Engineering — Universidad de La Laguna"
+    summary="Foundations in systems engineering, algorithms, compilers, computer networks, cryptography, and distributed software."
     descriptionList={[
-      "Thesis Project: The development of an Android application incorporating augmented reality (AR) and geolocation functionality has been conducted for the purpose of assisting users in navigating the campus.",
-      "Advanced Algorithms & Data Structures: Solved complex problems using graph theory and dynamic programming",
-      "Developed Java applications using OOP principles and design patterns (MVC/MVVM) in Software Engineering courses",
-      "Implemented network protocols and analyzed packet traffic in Computer Networks courses",
-      "Configured secure Linux environments in Operating Systems labs",
-      "Mastered C/C++ through low-level programming and memory management projects in Advanced Algorithms & Data Structures courses",
-      "Studied encryption algorithms, PKI infrastructure, and security protocols in Computer System Security",
-      "Formal Languages & Compilers: Built lexical analyzers and parsers",
-      "SQL: Designed and implemented advanced database schemas, queries, and transactions in Orable Databases in Database course",
+      "Thesis Project: Built an Android augmented-reality (AR) and geolocation campus navigation application.",
+      "Systems & CS Core: Algorithms & Data Structures, Compilers, Operating Systems, Computer Networks, Cryptography/PKI, and Relational Databases (SQL).",
     ]}
     tags={[
       { label: "C/C++", color: labelColor[0] },
       { label: "Java", color: labelColor[1] },
       { label: "Python", color: labelColor[2] },
       { label: "Linux", color: labelColor[3] },
-      { label: "OOP", color: labelColor[2] },
-      { label: "MVC", color: labelColor[1] },
       { label: "Algorithms", color: labelColor[0] },
-      { label: "Networking", color: labelColor[1] },
-      { label: "SQL", color: labelColor[0] },
-      { label: "BSc", color: labelColor[2] },
+      { label: "SQL", color: labelColor[1] },
     ]}
     collapsedHeight={80}
   />

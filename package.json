@@ -19,7 +19,8 @@
     "astro-google-analytics": "^1.0.3",
     "astro-icon": "^1.1.5",
     "rehype-attr": "^4.0.2",
-    "rehype-pretty-code": "^0.14.1"
+    "rehype-pretty-code": "^0.14.1",
+    "theme-change": "^3.0.4"
   },
   "devDependencies": {
     "@eslint/js": "^9.24.0",
